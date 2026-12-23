@@ -89,4 +89,10 @@ const LG={pair:['Oath of the Pair','ring',0,'You can carry only 2 weapons, but b
  cind:['Cinderfall','helm',3,'Meteors keep falling on your enemies'],titan:['Titan’s Grip','hand',3,'Your weapons are 50% bigger, but recharge 13% slower'],devil:['Devil’s Bargain','ring',3,'Weapons can evolve without their charm'],plenty:['Horn of Plenty','neck',3,'Carry 1 more weapon and 1 more charm'],wings:['Ashen Wings','body',3,'Come back once per run in a burst of fire']};
 // Sets: three pieces from one place. [name, slots, bonus for 2, bonus for 3, school]
 const ST=[['Gravekeeper',['helm','body','boot'],'+40 health','Death weapons do 60% more damage','horror'],['Plaguebearer',['hand','body','neck'],'+15% weapon size','Wild weapons do 60% more damage','comedy'],['Stormcaller',['helm','hand','ring'],'Weapons fire 12% faster','Storm weapons do 60% more damage','scifi'],['Hellforged',['body','boot','ring'],'+12% critical chance','Steel weapons do 60% more damage','action']];
+// The secret hero. Kept out of every list (not enumerable), so nothing in the game gives him away before he is found.
+const secret=(o,k,v)=>Object.defineProperty(o,k,{value:v});
+secret(W,'hell',{n:'Hellfire Breath',g:'flame',d:['Breathes a cone of fire','Hotter fire','Longer breath','Hotter fire','A roaring, longer breath'],e:{a:['Worldfire','scale','Fire bursts out all around you'],b:['Soulfire','feather','A long, endless jet of fire that heals you']}});
+secret(CH,'mal',{n:'Maldrath',w:'hell',c:0,d:'Double damage, takes 40% less damage, and every kill heals him. Healing potions do nothing for him.',u:'Apocalypse',ud:'Fire erupts under everything in view'});
+secret(SG,'mal',[{huge:['Titan Form','Grow huge, and crush every monster you touch'],legion:['Call the Legion','Four demons fight at your side']},{steps:['Hellwalk','Leave a trail of hellfire wherever you go'],reborn:['Born of Fire','Come back from death once per run in a giant explosion']}]);
+secret(CUR,'trial',['Trial of the Pit','Faster, tougher, and far more monsters']);
 if(typeof module!='undefined')module.exports={GEN,W,P,FU,PLAN,REL,CUR,CH,SG,SLV,UP,E,PL,LV,AFX,NM1,NM2,RAR,SLOTS,BASE,MAIN,AF,RN1,RN2,TW,LG,ST};

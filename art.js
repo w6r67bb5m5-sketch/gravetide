@@ -127,7 +127,10 @@ l_martyr:'......k..k|.....kNkkr|......kkrr|.....k.krw|....kNkkrr|.....knnrr|...k
 l_devil:'.k........|knk...kkkk|knnk.krrrr|.knnkrrrrr|..kkrrkrrr|...krrFkrr|...krrrrrr|....krwkwk|...kkkrrrr|..kMMMkkkk|.kMMkk....|.kMk......|.kMk......|.kMMk.....|..kMMkkkkk|...kkMMMMM|.....kkkkk',
 l_breath:'k.........|yk........|.yk.......|..yk......|..yk......|...yk.....|....ykkkkk|....knnnnn|...knnnnnn|...knkkknn|...knkcknn|...knnkknk|....knnnnn|....kknknk|.....kkkkk|......c.cc|.....c.c.c',
 l_winter:'k.........|yk........|.yk.......|..yk......|..yk......|...yk.....|....ykk...|...kkcck.k|..kcwwcckc|..kcwccccc|..kcccccwc|..kbcccwcw|...kbcccwc|....kbcccc|.....kbccc|......kbcc|.......kbb|........kk',
-l_plenty:'......kkk.........|..kkkkrrrkkkk.....|.kggkrrwrkyyyk....|kggGkrrrrkyFyk....|kkkkkkkkkkkkkkk...|.kFFFFFFFFFFFk....|.kkkkkkkkkkkkk....|..kunnuunnuuk.....|..kUunnuunnuk.....|...kUunnuunnuk....|....kUunnuunnk..k.|.....kUunnuunkkknk|......kkUunnuunnnk|........kkUUuunnk.|..........kkkkkk..'},FULL=['cat', 'kat', 'crow', 'disc', 'zap', 'shoe', 'energy', 'boot', 'tree', 'bones', 'bolt', 'wall', 'meteor', 'spear', 'feather', 'gallows', 'dtree', 'candles', 'arch', 'l_plenty'];
+l_plenty:'......kkk.........|..kkkkrrrkkkk.....|.kggkrrwrkyyyk....|kggGkrrrrkyFyk....|kkkkkkkkkkkkkkk...|.kFFFFFFFFFFFk....|.kkkkkkkkkkkkk....|..kunnuunnuuk.....|..kUunnuunnuk.....|...kUunnuunnuk....|....kUunnuunnk..k.|.....kUunnuunkkknk|......kkUunnuunnnk|........kkUUuunnk.|..........kkkkkk..',
+h_mal:'k.....kk|nk..kkrr|knkkrrRr|.knkrrrr|..krFFkr|..krkkrr|..krrrrr|..krkwkw|kk.kkrrr|kRkkrRRR|kRRkrRff|kRkrkRfF|k.krkkRf|.krrk.kM|.kwk.kMM|...kkMMM|...krrkk|...kwkk.',
+hell:'k....kkk|nk..krrr|knkkrrff|.knrrffF|..krffFF|..krfFFw|..krfFFw|...krfFF|...kkrff|.....krr|......kk',
+altar:'n.........|kn......kk|.knk...krr|..knkkkrfF|...kkMkrfF|...kMMMkrf|...kMmMMkk|..kMMMMMMM|..kMmMrMMM|..kMMMMrMr|..kMMmMMrM|..kMMMMMMM|.kMMMMMMMM|.kMmMMMmMM|kkkkkkkkkk'},FULL=['cat', 'kat', 'crow', 'disc', 'zap', 'shoe', 'energy', 'boot', 'tree', 'bones', 'bolt', 'wall', 'meteor', 'spear', 'feather', 'gallows', 'dtree', 'candles', 'arch', 'l_plenty'];
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},SP={},WH={};
 function make(name,k,re={}){const r=A[k].split('|').map(s=>FULL.includes(k)?s:s+[...s].reverse().join('')),c=cv(Math.max(...r.map(s=>s.length)),r.length),x=c.getContext('2d');
  r.forEach((s,j)=>[...s].forEach((q,i)=>{const f=re[q]||C[q];if(f){x.fillStyle=f;x.fillRect(i,j,1,1)}}));SP[name]=c;
@@ -141,7 +144,7 @@ const LOOK=[{sla:['brute'],ufo:['skull'],clown:['bloat']},
  {zom:['demon'],bat:['bat',{v:'#c4302a'}],gho:['gho',{w:'#ffb066',c:'#ff6a2a'}],slime:['slime',{g:'#ff7a2a',G:'#a8321a'}],mini:['slime',{g:'#ff7a2a',G:'#a8321a'}],wolf:['wolf',{M:'#7a1f18',m:'#ff8a3c'}],sla:['brute',{g:'#c9402e',G:'#7d1f1a',u:'#3a2626',U:'#241616'}],ufo:['skull',{n:'#ffcf9a'}],clown:['bloat',{g:'#d0582e',G:'#7d2a1a'}],witch:['witch',{v:'#8e1430',g:'#d98a5a',G:'#a35a35'}],cult:['cult',{R:'#5c3577'}]}];
 const SKN=LOOK.map((o,p)=>{const m={};for(const k in o){m[k]=k+'_'+p;make(m[k],...o[k])}return m});
 const skin=(p,k)=>SKN[p][k]||k;
-const IC={};for(const k of [...Object.keys(W),...Object.keys(P),...Object.keys(SLOTS)])IC[k]=SP[k=='ufo'?'saucer':k].toDataURL();for(const k in LG)IC['l_'+k]=SP['l_'+k].toDataURL();
+const IC={};for(const k of [...Object.keys(W),...Object.keys(P),...Object.keys(SLOTS)])IC[k]=SP[k=='ufo'?'saucer':k].toDataURL();for(const k in LG)IC['l_'+k]=SP['l_'+k].toDataURL();IC.hell=SP.hell.toDataURL();
 // The picture of a piece of gear: legendaries have their own
 const itk=it=>it.lg?'l_'+it.lg:it.s;
 const RI={mega:'energy',lens:'skull',twin:'film',nine:'bulb',skate:'boot',ice:'icex',vac:'mag',boom:'reel',queen:'gho',poster:'saucer',wild:'zap',slow:'rew',big:'butter',gold:'ticket'};
