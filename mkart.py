@@ -44,14 +44,27 @@ N.update(N2)
 from legends import LEG
 N.update({'l_'+k:v for k,v in LEG.items()})
 N.update({'h_mal':'k.....kk|nk..kkrr|knkkrrRr|.knkrrrr|..krFFkr|..krkkrr|..krrrrr|..krkwkw|kk.kkrrr|kRkkrRRR|kRRkrRff|kRkrkRfF|k.krkkRf|.krrk.kM|.kwk.kMM|...kkMMM|...krrkk|...kwkk.',
+'ham':'.kkkkkkk|kIIiiiii|kIiiiwwi|kIiiiiii|kIIIIIII|.kkkkkku|......ku|......kU|......ku|......kU|......ku|.....kkk',
+'chak':'...kkkk|.kkiiww|.kiwiii|kiwikkk|kiiik..|kwik...|kiik...|kIiik..|kIIikkk|.kIIiii|.kkIIII|...kkkk',
+'hex':'...kkkk|..kvvvv|.kvwwww|kvwwwww|kvwkkww|kvwkrww|kvwwwwk|.kvwwww|..kkwkw|...kwkw|...kkkk',
+'root':'....k...|...kG..k|k..kg.kg|kGkkgkkg|kgGkggkG|.kggkGgk|..kkgkgg|kuukkGgg|kUuuukkk|.kkUUuuu|...kkkkk',
+'hail':'...kkkk|.kkmwww|kmwwwww|kmmwwww|kMmmmmm|.kkkkkk|..kc.kc|.kcw.kw|.kk..kc|...kc.k|..kcw..|..kk..k',
+'ice1':'...k|..kc|.kcw|kcww|kbcw|.kbc|..kb|...k',
+'gust':'....kkkk...|...kqwwqk..|...kk..kwk.|kkkkkkkkqk.|kqwwwwwqk..|kkkkkkkkkkk|kQqqqwwwwqk|kkkkkkkkkwk|....kQ.kqqk|....kqqqkk.|.....kkkk..',
+'twis':'kkkkkkkkkkk|kqwwwwwwqqk|.kQqqqqqQk.|.kkwwwwqkk.|..kQqqqQk..|...kwwqk...|...kQqQk...|....kwqk...|....kQk....|...kqk.....|...kk......',
+'razr':'......kkkk.|....kkwwwwk|...kwwqkkk.|..kwqqk....|..kwqk.....|.kwqqk.....|.kwqk......|.kwqqk.....|..kwqk.....|..kwqqk....|...kwwqkkk.|....kkwwwwk|......kkkk.',
+'ward':'...kkkk|.kkqqww|kqqkkkk|kqk..kQ|kqk.kQw|kqk.kQw|kqk.kQQ|kqqk.kQ|.kqqkkk|..kkqqq|....kkk',
+'wing':'.kk........|kwwkk......|kqwwwkkk...|.kqwwwwwkk.|.kkqqwwwwwk|..kqqqqwwwk|..kkkQqqqwk|....kQQqqk.|.....kkQQk.|.......kkk.',
+'chime':'.....ku|kkkkkuu|kUUUUUU|kkkkkkk|.kI.kI.|.ki.ki.|.kw.ki.|.ki.kwk|.kk.ki.|.....k.',
+'cloak':'...kkkk|..kQqqq|..kqwww|.kQqkkk|.kqqkkk|.kqwqkk|kQqwqqk|kqqwqqq|kqwqqwq|kQwQqwq|kQQQQqQ|kkkkkkk',
 'hell':'k....kkk|nk..krrr|knkkrrff|.knrrffF|..krffFF|..krfFFw|..krfFFw|...krfFF|...kkrff|.....krr|......kk',
 'altar':'n.........|kn......kk|.knk...krr|..knkkkrfF|...kkMkrfF|...kMMMkrf|...kMmMMkk|..kMMMMMMM|..kMmMrMMM|..kMMMMrMr|..kMMmMMrM|..kMMMMMMM|.kMMMMMMMM|.kMmMMMmMM|kkkkkkkkkk'})
 N['h_sorc']='|'.join(q.rjust(8,'.') for q in N['h_sorc'].split('|'))
-FULL=['cat','kat','crow','disc','zap','shoe','energy','boot','tree','bones']+FULL2+['l_plenty']
+FULL=['cat','kat','crow','disc','zap','shoe','energy','boot','tree','bones']+FULL2+['l_plenty','gust','twis','razr','wing']
 for k,v in N.items():
     w={len(q) for q in v.split('|')}
     if len(w)>1: print('uneven',k,sorted(w))
-src="// Pixel art. Each row is the left half; mirrored unless the sprite is listed in FULL.\nconst C={k:'#140d10',s:'#e8ad86',h:'#6b321c',b:'#3d6db0',y:'#e8b84a',w:'#fff6e4',r:'#d8352f',R:'#7d1626',g:'#8cc060',G:'#47773a',p:'#e88aa0',o:'#ee8a2e',m:'#a8a4b0',M:'#4b4656',c:'#8fe0f5',v:'#9a5bd0',V:'#46306b',i:'#b3bac8',I:'#6b7184',n:'#ece2c6',N:'#b8a983',u:'#8a5a36',U:'#54351f',f:'#ff8a3c',F:'#ffdc78',T:'#1f5f60',B:'#2a2540'};\nconst A={\n"+",\n".join(f"{k}:'{v}'" for k,v in N.items())+"},FULL="+repr(FULL)+""";
+src="// Pixel art. Each row is the left half; mirrored unless the sprite is listed in FULL.\nconst C={k:'#140d10',s:'#e8ad86',h:'#6b321c',b:'#3d6db0',y:'#e8b84a',w:'#fff6e4',r:'#d8352f',R:'#7d1626',g:'#8cc060',G:'#47773a',p:'#e88aa0',o:'#ee8a2e',m:'#a8a4b0',M:'#4b4656',c:'#8fe0f5',v:'#9a5bd0',V:'#46306b',i:'#b3bac8',I:'#6b7184',n:'#ece2c6',N:'#b8a983',u:'#8a5a36',U:'#54351f',f:'#ff8a3c',F:'#ffdc78',T:'#1f5f60',B:'#2a2540',q:'#7ff0c0',Q:'#2f9a7a'};\nconst A={\n"+",\n".join(f"{k}:'{v}'" for k,v in N.items())+"},FULL="+repr(FULL)+""";
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},SP={},WH={};
 function make(name,k,re={}){const r=A[k].split('|').map(s=>FULL.includes(k)?s:s+[...s].reverse().join('')),c=cv(Math.max(...r.map(s=>s.length)),r.length),x=c.getContext('2d');
  r.forEach((s,j)=>[...s].forEach((q,i)=>{const f=re[q]||C[q];if(f){x.fillStyle=f;x.fillRect(i,j,1,1)}}));SP[name]=c;
