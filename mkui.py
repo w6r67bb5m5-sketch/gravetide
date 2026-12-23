@@ -115,7 +115,7 @@ r("spr(i.it.s,i.x","spr(itk(i.it),i.x")
 
 # fused weapons show their own picture in the row of things you own
 r('<img src="${IC[k]}" alt="${wname(k,G.w[k])}">','<img src="${IC[G.w[k].fu!=null?"fu"+G.w[k].fu:k]}" alt="${wname(k,G.w[k])}">')
-r("runs:0,best:null})","runs:0,best:null,st:{},ac:{},hw:{}})")
+r("runs:0,best:null})","runs:0,best:null,st:{},ac:{},hw:{},gf:{},ht:0,hon:1})")
 r("over=(h,wide)=>{","over=(h,wide)=>{$('ach').hidden=true;")
 # ---- test mode keeps its own save
 r("let x=c.getContext('2d'),busy=0","let real=null,x=c.getContext('2d'),busy=0")
@@ -143,6 +143,16 @@ r("spr('h_'+G.ch,p.x,p.y-(p.st>0?0:Math.abs(Math.sin(p.mv*13))*4),2.1,p.f","spr(
 r(" const D=[...G.en.filter"," if(G.alt&&vis(G.alt,160)){const a=G.alt;glow(a.x,a.y,150+Math.sin(T*3)*12,'#c02a1a');x.fillStyle='#ff6b3c33';x.fillRect(a.x-16,a.y-520,32,520);x.fillStyle='#ffdc7844';x.fillRect(a.x-6,a.y-520,12,520);spr('altar',a.x,a.y,3.4,1)}\n const D=[...G.en.filter")
 r(" // Everything that can hurt you"," if(G.alt&&G.t>45&&!G.boss&&!vis(G.alt,0)){const a=Math.atan2(G.alt.y-p.y,G.alt.x-p.x),R=Math.min(VW,VH)*.36,X=p.x+Math.cos(a)*R,Y=p.y+Math.sin(a)*R;x.save();x.translate(X,Y);x.rotate(a);x.globalAlpha=.6+Math.sin(T*4)*.3;x.fillStyle='#140d10';x.beginPath();x.moveTo(17,0);x.lineTo(-11,-13);x.lineTo(-11,13);x.fill();x.fillStyle='#e8b84a';x.beginPath();x.moveTo(12,0);x.lineTo(-8,-9);x.lineTo(-8,9);x.fill();x.restore()}\n // Everything that can hurt you")
 r("Object.assign({},...Object.values(SG).flat())","Object.assign({},...Object.values(SG).flat(),...SG.mal)")
+# ---- Grand Fusions
+r("function effect(f){const p=G.p;",open('grand.js').read()+"function effect(f){const p=G.p;if(f.k=='gf')return gfFx(f);")
+r(" for(const u of G.pu){if(u.wn){"," for(const k in G.w)if(G.w[k].gf!=null)gfDraw(G.w[k],T);\n for(const u of G.pu){if(u.wn){")
+r("if(u.src=='wall')","if(u.src=='wall'||u.src=='gf4')")
+r("if(b.src=='meteor'){","if(b.src=='meteor'||b.src=='gf4'){")
+r("grand:0,","") if 0 else r("const SND={","const SND={grand:[55,240,.9,'sawtooth',.12],gboom:[110,28,1.1,'sawtooth',.14],rise:[90,900,1.7,'sawtooth',.05],")
+r('IC[G.w[k].fu!=null?"fu"+G.w[k].fu:k]','IC[G.w[k].fu!=null?"fu"+G.w[k].fu:k]') if 0 else None
+r("${G.w[k].fu!=null?'Fused':","${G.w[k].gf!=null?'Grand':G.w[k].fu!=null?'Fused':")
+r("G.w[k].fu!=null?'fu':","G.w[k].gf!=null?'gf':G.w[k].fu!=null?'fu':")
+r("eff=='faint'?.3:1-busy*.55","eff=='faint'?.3:Math.max(1-busy*.55,G.fx.some(f=>f.k=='gf')?.9:0)")
 D+=open('screens.js').read()
 open('draw.js','w').write(D)
 # page
@@ -156,11 +166,12 @@ q('<title>Last Clerk Standing</title>','<title>Gravetide</title>'); q('family=Je
 q('--ink:#fff3dc;--bg:#0b3a40;--pan:#5a1433;--y:#ffd23f;--r:#ff5a4e','--ink:#f3e7cf;--bg:#171012;--pan:#2a1b1c;--y:#e8b84a;--r:#d8352f')
 q('text-shadow:0 5px 0 #a3182f}h2{font-size:42px}','font-family:"Jacquard 24","Jersey 10",serif;color:#f3e7cf;text-shadow:0 5px 0 #7d1626}h2{font-size:42px}')
 q('#a3182f','#7d1626'); q('#0a2a2f','#241a1d'); q('#051518','#0c0809'); q('#06181bb8','#0e090bd9'); q('#06181b66','#0e090b8c'); q('#fff3dc','#e9dabb'); q('#3b0a1f','#2a1212'); q('#c9a77a','#a58a5c'); q('#b7841a','#94681c'); q('#8a1230','#7d1626'); q('#6fe0ee','#3d8fd0'); q('#cdbfae','#a89c86'); q('.cards button:hover{background:#fff}','.cards button:hover{background:#f7ecd2}')
-q('</style>','''#ult{font-size:19px}#top>div{text-shadow:0 2px 0 #140d10,0 0 6px #140d10}#own .fu{font-size:14px;line-height:1.4;background:#94681c}#orb{position:absolute;left:14px;bottom:20px;width:92px;height:92px;border-radius:50%;border:4px solid #6b5a3a;background:#1c0d0f;overflow:hidden;display:grid;place-items:center;font-size:30px}#orb i{position:absolute;inset:auto 0 0;background:#b3202c}#orb span{position:relative;text-shadow:0 2px 0 #000}#ult{border-color:#6b5a3a}
+q('</style>','''#ult{font-size:19px}#top>div{text-shadow:0 2px 0 #140d10,0 0 6px #140d10}#own .gf{font-size:14px;line-height:1.4;background:#7d1626;box-shadow:0 0 0 2px #e8b84a}#own .fu{font-size:14px;line-height:1.4;background:#94681c}#orb{position:absolute;left:14px;bottom:20px;width:92px;height:92px;border-radius:50%;border:4px solid #6b5a3a;background:#1c0d0f;overflow:hidden;display:grid;place-items:center;font-size:30px}#orb i{position:absolute;inset:auto 0 0;background:#b3202c}#orb span{position:relative;text-shadow:0 2px 0 #000}#ult{border-color:#6b5a3a}
 @media(max-width:620px){.cards button>*{grid-column:2}.cards button>img{grid-column:1;grid-row:1/span 6}#orb,#ult{width:78px;height:78px}#bb{bottom:112px}}
 .unk{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-content:center;background:#140e10;border:2px dashed #7a401c;padding:14px;text-align:left}.unk img{grid-row:1/span 2;width:48px;image-rendering:pixelated;filter:brightness(0) drop-shadow(0 0 5px #e2521c)}.unk b{font:400 30px/1 'Jersey 10',monospace;color:#ff9f5a}
 .acs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px 22px}.ac img{filter:grayscale(1) brightness(.55)}.ac.on img{filter:drop-shadow(0 0 5px #e8b84a)}.ac.on b{color:#e8b84a}.ac em{font-style:normal;font-weight:700;color:#7be892}.ac small{color:#c9bda6}.bar{height:7px;background:#140e10;margin:6px 0 3px}.bar i{display:block;height:100%;background:#e8b84a}.acn{background:#2c1d1d;border:2px solid #e8b84a;padding:10px 14px}
 #ach{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);display:grid;grid-template-columns:44px auto;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);background:#140e10ee;border:2px solid #e8b84a;padding:9px 16px 9px 11px;pointer-events:none;z-index:3}#ach[hidden]{display:none}#ach img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}#ach div{display:grid}#ach b{font:400 27px/1 'Jersey 10',monospace;color:#e8b84a}#ach small{color:#c9bda6}#ach span{font-size:14px}
+.hrt{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start;border:2px solid #7d1626}.hrt img{width:76px;image-rendering:pixelated;filter:drop-shadow(0 0 9px #d8352f)}.hrt img.no{filter:grayscale(1) brightness(.5)}button.grb{border-bottom-color:#d8352f}button.grb img{width:28px;height:28px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;margin-right:8px}.cards button.gr{outline:4px solid #d8352f}.sheet ol{margin:6px 0 0;padding-left:22px}
 .sp.fit{background:#2a1212;color:#e8b84a}
 .doll{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%}.doll button{background:#1c1315;color:var(--ink);border:2px solid var(--q,#4a3a34);padding:8px 4px;display:grid;justify-items:center;gap:3px;font-size:20px;line-height:1}.doll button[aria-pressed=true]{background:#3d2a24;outline:3px solid var(--y)}.doll img{width:38px;height:38px;object-fit:contain;image-rendering:pixelated}.doll small{font:700 13px/1.2 Figtree,sans-serif;color:#d7c7a8}
 .gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;width:100%;text-align:left}.it{background:#140e10;border:2px solid var(--q);padding:14px;display:grid;gap:5px;align-content:start;font-size:15px}.it b{font:400 27px/1 "Jersey 10",monospace;color:var(--q)}.it .m{color:#fff6e4;font-weight:700}.it .pw{color:var(--q);font-weight:700}.it .s{color:#c9bda6;font-size:14px}.it .row{justify-content:flex-start;margin-top:6px}.it button{font-size:21px;min-height:44px;padding:5px 12px}.it .head{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center}.it .head img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}.it .lg{grid-template-columns:64px minmax(0,1fr)}.it .lg img{width:64px;height:64px}.lp{background:radial-gradient(closest-side,#b5682e,#7a401c 55%,#7a401c00)}.tree .lp{width:52px;height:52px;object-fit:contain}

@@ -7,7 +7,8 @@ Play: open `index.html` in a browser. Move with your thumb, the arrow keys or WA
 - `data.js`: heroes, weapons, monsters, gear and levels
 - `logic.js`: the rules
 - `screens.js`, `mkui.py`: menus and drawing, built into `draw.js` and `index.html`
-- `gothic.py`, `legends.py`, `mkart.py`: pixel art, built into `art.js`
+- `grand.js`: the Grand Fusion animations and their reveal
+- `gothic.py`, `legends.py`, `fusions.py`, `grands.py`, `mkart.py`: pixel art, built into `art.js`
 - `sim.js`, `sims.sh`, `cover.js`: computer-player tests
 - `guides/`: the player guide and gear list
 

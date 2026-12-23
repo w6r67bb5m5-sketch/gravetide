@@ -14,20 +14,22 @@ function rollItem(D,luck=1,min=0,place=plOf(D),o={}){const w=[50,34,13*Math.sqrt
  if(r==2)tw=any(Object.keys(TW));const a=mix(Object.keys(AF).filter(k=>k!=MAIN[s][0])).slice(0,RAR[r][2]).map(k=>[k,+rnd(.75,1.25).toFixed(2)]),b=BASE[s][Math.min(3,D>>2)];
  const n=r==4?LG[lg][0]:r==3?ST[st][0]+' '+SLOTS[s]:r==2?any(RN1)+' '+any(RN2[s]):r==1?`${AF[a[0][0]][3]} ${b} of ${AF[a[1][0]][4]}`:b;
  return{i:Date.now().toString(36)+Math.floor(rnd(1e9)).toString(36),s,r,l:D,n,a,...(lg?{lg}:{}),...(st!=null?{st}:{}),...(tw?{tw}:{}),nw:1}}
-const mfind=G=>1+(G.gr.a.mf||0)/100+(G.pa.ticket||0)*.05,gain=(G,it)=>{G.loot.push(it);G.ev.push('loot')};
+const mfind=G=>1+(G.gr.a.mf||0)/100+(G.pa.ticket||0)*.05+(G.ht?.4:0),gain=(G,it)=>{G.loot.push(it);G.ev.push('loot')};
 function dropLoot(G,x,y,min,luck){G.it.push({k:'loot',x,y,it:rollItem(G.D,luck*mfind(G),min,G.pl)})}
 const scrap=it=>Math.round(RAR[it.r][4]*(1+.15*it.l)),upCost=(it,D)=>Math.round((5+it.r*6)*(D-it.l)),CRAFT=l=>({rare:Math.round(30*(1+.15*l)),leg:Math.round(110*(1+.15*l))});
-const cu=(G,k)=>G.cur==k||G.cur=='trial';
+const cu=(G,k)=>G.cur==k||G.pit==k||G.cur=='trial';
 // The hidden altar on level 16: finish its trial to win the secret hero.
 function altar(G){const a=rnd(6.283);G.alt={x:Math.cos(a)*1000,y:Math.sin(a)*1000}}
-function newGame(vw=800,vh=600,ch='clerk',up={},D=0,gear=[],plan=-1){const u=k=>up[k]||0,gr=gearSum(gear),lg=k=>gr.lg.includes(k),hp=Math.round(((ch=='mal'?140:ch=='kid'||ch=='sorc'?85:ch=='usher'?85:ch=='stunt'?110:100)+8*u('hp')+(gr.a.hp||0)+(gr.st[0]>1?40:0))*(lg('martyr')?.5:1)),pl=plOf(D);
+function newGame(vw=800,vh=600,ch='clerk',up={},D=0,gear=[],plan=-1,heart=0){const u=k=>up[k]||0,gr=gearSum(gear),lg=k=>gr.lg.includes(k),hp=Math.round(((ch=='mal'?140:ch=='kid'||ch=='sorc'?85:ch=='usher'?85:ch=='stunt'?110:100)+8*u('hp')+(gr.a.hp||0)+(gr.st[0]>1?40:0))*(lg('martyr')?.5:1)),pl=plOf(D);
  const G={v:1,ch,up:{...up},D,pl,gr,plan,hz:[],loot:[],lb:0,po:0,aw:0,t:0,ck:0,vw,vh,p:{x:0,y:0,hp,m:hp,inv:0,f:1,st:0,mv:0},en:[],sh:[],es:[],gm:[],it:[],pu:[],fx:[],bm:[],mt:[],cats:[],w:{[CH[ch].w]:{l:1,c:.3}},pa:{},re:[],ban:[],dm:{},lv:1,xp:0,need:3,kills:0,el:0,pend:u('st'),rel:0,offer:0,ci:0,cur:null,ct:0,id:1,sp:0,sw:40,bi:0,bk:mix(PL[pl].bk),boss:0,ar:null,over:0,win:0,end:0,ba:0,ta:0,rr:3+u('rr')+(ch=='clerk'?2:0),bn:2,um:0,ur:0,sg:[],si:0,sig:0,sc:0,gc:0,tu:[],mat:0,life:u('lf')+(lg('wings')?1:0),ev:[]};
  if(lg('pair')){G.w[CH[ch].w]={l:5,c:.3,e:any(['a','b'])};const k=any(Object.keys(W).filter(k=>k!=CH[ch].w));G.w[k]={l:5,c:.6,e:any(['a','b'])}}
- const must=[...new Set([CH[ch].w,...Object.keys(G.w),...(plan>=0?PLAN[plan][1]:[]),...gr.tw])];G.deck=[...new Set([...must,...mix(FU).flatMap(f=>[f[0],f[2]])])].slice(0,Math.max(12,must.length));G.fk=0;G.sk=9;G.bl=9;return G}
+ const must=[...new Set([CH[ch].w,...Object.keys(G.w),...(plan>=0?PLAN[plan][1]:[]),...gr.tw])];G.deck=[...new Set([...must,...mix(FU).flatMap(f=>[f[0],f[2]])])].slice(0,Math.max(12,must.length));G.fk=0;G.sk=9;G.bl=9;if(heart){G.ht=1;G.pit=any(['rush','tough','full'])}return G}
 // Practice run: a fully upgraded hero in the best level 16 gear. G.pr marks it, so the screens never save anything from it.
-function practice(vw,vh,ch,plan=-1,D=15){const gear=[['cind',['dm','cs','cr']],['wings',['hp','dm','cs']],['titan',['cs','cr','cm']],['aval',['dm','hp','ar']],['devil',['cs','cr','cm']],['plenty',['cs','cr','hp']]].map(([lg,a])=>({...rollItem(D,1,4,0,{r:4,lg}),a:a.map(k=>[k,1.2])})),G=newGame(vw,vh,ch,Object.fromEntries(Object.keys(UP).map(k=>[k,UP[k][2]])),D,gear,plan);
- G.pr=1;G.w[CH[ch].w]={l:5,c:.3,e:any(['a','b'])};G.pend=8;return G}
-function sets(G){const n={};for(const g in GEN)n[g]=G.re.includes('wild')?1:0;for(const k in G.w){n[W[k].g]++;const f=G.w[k].fu;if(f!=null)n[W[FU[f][2]].g]++}for(const k in G.pa)n[P[k].g]++;return n}
+// g: start with both halves of that Grand Fusion, ready to join.
+function practice(vw,vh,ch,plan=-1,D=15,g=-1){const gear=[['cind',['dm','cs','cr']],['wings',['hp','dm','cs']],['titan',['cs','cr','cm']],['aval',['dm','hp','ar']],['devil',['cs','cr','cm']],['plenty',['cs','cr','hp']]].map(([lg,a])=>({...rollItem(D,1,4,0,{r:4,lg}),a:a.map(k=>[k,1.2])})),G=newGame(vw,vh,ch,Object.fromEntries(Object.keys(UP).map(k=>[k,UP[k][2]])),D,gear,plan,g>=0);
+ if(g>=0){for(const f of GF[g].slice(0,2)){G.w[FU[f][0]]={l:5,c:.5,e:FU[f][1],fu:f};G.ban.push(FU[f][2])}}
+ G.pr=1;if(!(g>=0&&parts(g).some(q=>q[0]==CH[ch].w)))G.w[CH[ch].w]={l:5,c:.3,e:any(['a','b'])};else if(G.w[CH[ch].w]?.fu==null)delete G.w[CH[ch].w];G.pend=8;return G}
+function sets(G){const n={};for(const g in GEN)n[g]=G.re.includes('wild')?1:0;for(const k in G.w){if(G.w[k].gf!=null){for(const q of parts(G.w[k].gf))n[W[q[0]].g]++;continue}n[W[k].g]++;const f=G.w[k].fu;if(f!=null)n[W[FU[f][2]].g]++}for(const k in G.pa)n[P[k].g]++;return n}
 const SCH={horror:0,comedy:1,scifi:2,action:3};
 const tier=n=>n>=6?3:n>=4?2:n>=2?1:0;
 let S,SRC='';
@@ -128,8 +130,34 @@ const curse=(e,d,n)=>{e.hx=.9+rnd(.3);e.hd=d;e.hn=n};
 function curses(G,dt){const q=G.hq||[];G.hq=[];for(const e of G.en)if(e.hx>0&&!e.dead&&(e.hx-=dt)<=0)q.push([e.x,e.y,e.hd,e.hn]);for(const[x,y,d,n]of q){SRC='hex';blast(G,x,y,60*S.a,d,{c:'#a06be0'});if(n>0){let k=2;near(x,y,150*S.a,e=>{if(k&&!(e.hx>0)&&!e.dead){k--;curse(e,d*.85,n-1)}})}if(G.w.hex?.fu!=null){SRC='crow';shoot(G,x,y,rnd(6.283),260,{k:'crow',d:60,p:4,r:11,l:2,hom:1})}}}
 const crowd=(G,l)=>{let b=any(l),m=-1;for(let q=0;q<4;q++){const o=any(l);let a=0;near(o.x,o.y,60,()=>a++);if(a>m)m=a,b=o}return b};
 function roots(G,x,y,r,d,t){near(x,y,r,e=>{hit(G,e,d);if(!E[e.k].b){e.dn=1;freeze(e,t)}});fx(G,{k:'root',x,y,r,l:.55})}
+// Grand Fusions. Each has a power that never stops, and a great strike: w.c counts down to it, w.h runs while it happens.
+// GT: seconds between strikes. GH: how long the strike takes. GP: balance of each one.
+const GT=[4.2,5,4.6,3.6,5.2,5.6,4.6],GH=[.55,1.5,.5,.8,1.05,1.15,.3],GP=[1.5,1.45,1.8,1.75,1.3,2.2,1.12];
+function grand(G,k,w,dt,tk){const i=w.gf,p=G.p,A=S.a,x=p.x,y=p.y,P=GP[i],v=G.en.filter(e=>!e.dead&&inView(G,e)),a0=w.a||0,ev=n=>Math.floor((a0+tk)/n)>Math.floor(a0/n),all=(d,f)=>{for(const e of v)if(!e.dead){f?.(e);hit(G,e,d*P,(e.x-x)*.5,(e.y-y)*.5,1)}};
+ const show=(o={})=>G.fx.push({k:'gf',i,x,y,l:GH[i]+.45,L:GH[i]+.45,h:GH[i],...o});w.a=a0+tk;
+ if(i==0&&ev(.3))near(x,y,185*A,e=>hit(G,e,64*P,(e.x-x)*.8,(e.y-y)*.8,1));
+ if(i==1&&ev(.2))for(const e of mix(v).slice(0,6)){fx(G,{k:'bolt',p:[e.x+rnd(-40,40),e.y-300,e.x,e.y],l:.2});blast(G,e.x,e.y,46*A,58*P,{c:'#7fd4ff'})}
+ if(i==2){if(ev(.35)){let n=0;near(x,y,225*A,e=>{hit(G,e,46*P,0,0,1);e.sl=.5;n++});heal(G,Math.min(.5,n*.04))}if(ev(.55)&&v.length)for(let j=0;j<3;j++)shoot(G,x,y-10,rnd(6.283),260,{k:'crow',d:66*P,p:4,r:13*A,l:2.6,hom:1,np:1})}
+ if(i==3&&ev(.8)&&v.length)for(let j=0;j<4;j++){const e=crowd(G,v);roots(G,e.x,e.y,86*A,78*P,.8)}
+ if(i==4&&ev(.3)&&v.length)for(let j=0;j<2;j++){const e=crowd(G,v);G.bm.push({x:e.x-90,y:e.y-280,sx:e.x-90,sy:e.y-280,tx:e.x+rnd(-20,20),ty:e.y+rnd(-20,20),t:0,T:.5,r:80*A,d:74*P,v:0,src:k})}
+ if(i==5){if(ev(.4))near(x,y,205*A,e=>{hit(G,e,48*P,0,0,1);e.sl=1.4;if(rnd()<.12)freeze(e,1)});if(ev(.9)&&v.length)for(let j=0;j<12;j++)shoot(G,x,y,j*.5236+a0,360,{k:'spear',d:60*P,p:7,r:11*A,l:1.1,sl:1,np:1})}
+ if(i==6){if(ev(.3))near(x,y,195*A,e=>{const L=Math.hypot(e.x-x,e.y-y)||1;hit(G,e,54*P,((e.x-x)*.4-(e.y-y))/L*170,((e.y-y)*.4+(e.x-x))/L*170,1)});if(ev(1)){const n=G.es.length;G.es=G.es.filter(b=>Math.hypot(b.x-x,b.y-y)>215*A)}if(ev(.45))for(const e of mix(v).slice(0,4)){fx(G,{k:'bolt',p:[e.x+rnd(-40,40),e.y-300,e.x,e.y],l:.2});hit(G,e,70*P,0,0,1)}}
+ // The great strike
+ if(w.h>0){const b=w.h;w.h-=dt;const q=1-Math.max(0,w.h)/GH[i],end=w.h<=0;
+  if(i==1){w.b=(w.b||0)+dt*(6.6/GH[1])/2;if(Math.floor(b/.05)>Math.floor(w.h/.05)){line(G,w.b,680,80*A,74*P);line(G,w.b+Math.PI,680,80*A,74*P)}}
+  else if(i==3){const R=Math.hypot(G.vw,G.vh)/2+140,u=-R+2*R*q,c=Math.cos(w.b),s=Math.sin(w.b);for(const e of G.en){if(e.dead||e.gb==w.n)continue;const X=e.x-w.x,Y=e.y-w.y,f=X*c+Y*s;if(Math.abs(f-u)<130&&Math.abs(Y*c-X*s)<150*A){e.gb=w.n;freeze(e,1);hit(G,e,560*P,c*260,s*260,1)}}}
+  else if(end){if(i==0)all(330);if(i==2){all(330,e=>e.sl=1.5);heal(G,8)}
+   if(i==4){for(const e of G.en)if(!e.dead&&Math.hypot(e.x-w.x,e.y-w.y)<330*A){e.br=4;hit(G,e,560*P,0,0,1)}all(120);for(let j=0;j<7;j++){const a=j*.9;G.pu.push({x:w.x+Math.cos(a)*(j?150:0),y:w.y+Math.sin(a)*(j?150:0),r:66*A,d:30*P,l:2.6,c:0,src:k,f:1})}}
+   if(i==5)all(430);
+   if(i==6)for(let j=0;j<6;j++){const a=j*1.047+a0;G.pu.push({x:x+Math.cos(a)*60,y:y+Math.sin(a)*60,vx:Math.cos(a)*250,vy:Math.sin(a)*250,r:84*A,d:92*P,l:3,c:0,src:k,v:1,pl:3,wn:1})}G.ev.push('gboom')}}
+ w.c-=tk;if(w.c<=0&&w.h<=0||w.h==null){if(!v.length){w.c=.1;w.h??=0;return}w.c=GT[i];w.h=GH[i];w.n=(w.n||0)+1;G.ev.push('grand');
+  if(i==0||i==2||i==5)show({pt:v.slice(0,40).map(e=>[e.x,e.y])});
+  if(i==1){w.b=rnd(6.283);show({a:w.b})}
+  if(i==3){const e=crowd(G,v);w.x=x;w.y=y;w.b=Math.abs(e.x-x)>Math.abs(e.y-y)*.6?(e.x>x?0:Math.PI)+rnd(-.2,.2):Math.atan2(e.y-y,e.x-x);show({a:w.b,R:Math.hypot(G.vw,G.vh)/2+140})}
+  if(i==4){const e=crowd(G,v);const lim=(v,m)=>Math.max(-m,Math.min(m,v));w.x=x+lim(e.x-x,G.vw*.2);w.y=y+lim(e.y-y,G.vh*.2);show({x:w.x,y:w.y,r:330*A})}
+  if(i==5)for(const e of v)freeze(e,GH[5]+.5);if(i==6)show()}}
 function weapons(G,dt){const p=G.p,tk=dt*S.c;curses(G,dt);G.ta+=dt*3.1;if(G.w.beam?.e=='a')G.ba+=1.9*dt;
- for(const k in G.w){const w=G.w[k],i=w.l-1,v=w.e||0;w.c-=tk;SRC=k;
+ for(const k in G.w){const w=G.w[k],i=w.l-1,v=w.e||0;w.c-=tk;SRC=k;if(w.gf!=null){grand(G,k,w,dt,tk);continue}
   if(k=='tape'){w.on=v?1:w.on??3.6;if(!v){w.on-=dt;if(w.on<-2.6/S.c)w.on=3.6}if(w.on>0){const n=tapeN(w),r=tapeR(G,v);for(let j=0;j<n;j++){const a=G.ta+j*6.283/n;near(p.x+Math.cos(a)*r,p.y+Math.sin(a)*r,(v=='b'?15:11)*S.a,e=>{if((e.tp||0)<G.ck){e.tp=G.ck+.4;hit(G,e,v=='b'?84:v?52:[12,15,21,27,34][i],Math.cos(a)*130,Math.sin(a)*130)}})}}continue}
   if(k=='cat'){const n=v=='b'?1:v?4:[1,1,2,2,2][i];if(G.cats.length>n)G.cats.length=n;while(G.cats.length<n)G.cats.push({x:p.x,y:p.y,c:0,f:1});for(let j=0;j<n;j++){const c=G.cats[j];c.c-=tk;c.big=v=='b'?1:0;let e=G.en.find(q=>q.i==c.tg&&!q.dead);if(!e||Math.hypot(e.x-p.x,e.y-p.y)>290){const o=G.cats.filter(q=>q!=c).map(q=>q.tg);e=closest(G,p.x,p.y,270,o)||closest(G,p.x,p.y,270);c.tg=e?.i}
     const tx=e?e.x:p.x-30-j*16,ty=e?e.y:p.y+14,dx=tx-c.x,dy=ty-c.y,L=Math.hypot(dx,dy)||1,sp=Math.min(L/dt,L>500?1500:(e?350:230));if(S.tw('cat')&&e&&(c.pw=(c.pw||0)-dt)<0){c.pw=.6;G.pu.push({x:c.x,y:c.y+8,r:(v=='b'?40:26)*S.a,d:2.2*(1+G.t/170),l:1.8,c:0,src:'cat',f:1})}if(L>4){c.x+=dx/L*sp*dt;c.y+=dy/L*sp*dt;if(Math.abs(dx)>3)c.f=dx<0?1:-1}
@@ -179,7 +207,7 @@ function step(G,dt,ix,iy){if(G.over)return;const p=G.p;S=stat(G);G.ck+=dt;if(!G.
  if(G.cur&&!G.boss){G.ct-=dt;if(G.cur=='fall'&&rnd()<dt*2.6)G.mt.push({x:p.x+rnd(-190,190),y:p.y+rnd(-150,150),t:1,T:1,r:48,d:14,z:'fire'});if(G.ct<=0){if(G.cur=='trial')G.ev.push('mal');else G.cs=(G.cs||0)+1;G.cur=null;G.rel++;G.ev.push('chest')}}
  const min=G.t/60,want=G.boss?14+Math.min(3,G.bi)*8:Math.min(MAXE,(18+G.t*.38)*(cu(G,'full')?1.6:1));G.sp-=dt;
  if(G.sp<=0&&G.en.length<want){G.sp=.22;const lv=lvOf(G.D),T={...PL[G.pl].tb[min<.6?0:min<1.4?1:min<2.5?2:min<5?3:4]};if(min>.6)for(const k in lv.add)T[k]=(T[k]||0)+lv.add[k];for(const k in lv.mul)if(T[k])T[k]*=lv.mul[k];for(let n=1+Math.floor(min*.9);n--;){let q=rnd(Object.values(T).reduce((a,b)=>a+b)),k;for(k in T)if((q-=T[k])<0)break;spawn(G,k,...edge(G))}}
- if(!G.boss){G.sw-=dt;if(G.sw<=0){G.sw=lvOf(G.D).ch||36;const r=Math.hypot(G.vw,G.vh)/2+20,k=min<2?'bat':any(min<4?['zom','bat','slime']:['gho','wolf','bat']),n=16+Math.floor(Math.min(9,min)*4);for(let i=0;i<n;i++)spawn(G,k,p.x+Math.cos(i*6.283/n)*r,p.y+Math.sin(i*6.283/n)*r);spawn(G,min<3?'zom':any(['sla','wolf','slime']),p.x+r,p.y,1);G.ev.push('swarm')}}
+ if(!G.boss){G.sw-=dt;if(G.sw<=0){G.sw=lvOf(G.D).ch||36;const r=Math.hypot(G.vw,G.vh)/2+20,k=min<2?'bat':any(min<4?['zom','bat','slime']:['gho','wolf','bat']),n=16+Math.floor(Math.min(9,min)*4);for(let i=0;i<n;i++)spawn(G,k,p.x+Math.cos(i*6.283/n)*r,p.y+Math.sin(i*6.283/n)*r);spawn(G,min<3?'zom':any(['sla','wolf','slime']),p.x+r,p.y,1);if(G.ht)spawn(G,min<3?'zom':any(['sla','wolf','slime']),p.x-r,p.y,1);G.ev.push('swarm')}}
  if(!G.boss&&G.t>25&&rnd()<dt*(.16+Math.min(6,min)*.07)*(1+.06*Math.min(8,G.D))*(lvOf(G.D).hz||1)){const h=PL[G.pl].hz;G.mt.push({x:p.x+rnd(-210,210),y:p.y+rnd(-170,170),t:1.25,T:1.25,r:h=='pool'?52:44,d:(h=='hand'?5:9)*(1+G.t/330)*(1+DDM*G.D),z:h})}
  regrid(G);
  if(S.h('ice')&&G.ck%12<dt){for(const e of G.en)freeze(e,2.4);G.ev.push('ice')}if(S.h('vac')&&G.ck%15<dt)G.gm.forEach(g=>g.z=1);
@@ -229,14 +257,16 @@ function step(G,dt,ix,iy){if(G.over)return;const p=G.p;S=stat(G);G.ck+=dt;if(!G.
 function takeSig(G,k){G.sg.push(k);G.si++;G.sig=0;G.p.inv=Math.max(G.p.inv,.8)}
 const fits=(G,k)=>G.plan>=0&&(PLAN[G.plan][1].includes(k)||PLAN[G.plan][2].includes(k));
 function deal(G){const SLOT=G.gr.lg.includes('pair')?2:5+(G.sg.includes('shelf')?1:0)+(G.gr.lg.includes('plenty')?1:0),PS=5+(G.sg.includes('shelf')?1:0)+(G.gr.lg.includes('plenty')?1:0);const ev=[],o=[],nw=Object.keys(G.w).length,np=Object.keys(G.pa).length,add=(c,w)=>{for(;w--;)o.push(c)};
- for(const k of [...Object.keys(W),...(G.w.hell?['hell']:[])]){const w=G.w[k];if(w){if(w.e)continue;if(w.l<5)add({k,t:'w'},3);else for(const v in W[k].e)if(G.pa[W[k].e[v][1]]||G.gr.lg.includes('devil'))ev.push({k,t:'e',v})}else if(nw<SLOT&&!G.ban.includes(k)&&(!G.deck||G.deck.includes(k)))add({k,t:'w'},1+(G.gr.tw.includes(k)?2:0)+(fits(G,k)?2:0))}
+ for(const k of [...Object.keys(W),...(G.w.hell?['hell']:[])]){const w=G.w[k];if(w){if(w.e)continue;if(w.l<5)add({k,t:'w'},3);else for(const v in W[k].e)if(G.pa[W[k].e[v][1]]||G.gr.lg.includes('devil'))ev.push({k,t:'e',v})}else if(nw<SLOT&&!G.ban.includes(k)&&(!G.deck||G.deck.includes(k)))add({k,t:'w'},1+(G.gr.tw.includes(k)?2:0)+(fits(G,k)?G.ht?6:2:0))}
  FU.forEach(([a,v,b,u],i)=>{if(G.w[a]?.e==v&&G.w[a].fu==null&&G.w[b]?.e==u&&G.w[b].fu==null)ev.unshift({k:a,t:'f',f:i})});
- for(const k in P){const l=G.pa[k]||0;if(!l&&G.deck&&!G.deck.some(w=>Object.values(W[w].e).some(e=>e[1]==k)))continue;if(l?l<4:np<PS&&!G.ban.includes(k))add({k,t:'p'},l?2:Object.keys(G.w).some(q=>!G.w[q].e&&Object.values(W[q].e).some(x=>x[1]==k))?2:fits(G,k)?2:1)}
+ if(G.ht)GF.forEach((g,i)=>{if(G.w[FU[g[0]][0]]?.fu==g[0]&&G.w[FU[g[1]][0]]?.fu==g[1])ev.unshift({k:'gf'+i,t:'g',f:i})});
+ for(const k in P){const l=G.pa[k]||0;if(!l&&G.deck&&!G.deck.some(w=>Object.values(W[w].e).some(e=>e[1]==k)))continue;if(l?l<4:np<PS&&!G.ban.includes(k))add({k,t:'p'},l?2:Object.keys(G.w).some(q=>!G.w[q].e&&Object.values(W[q].e).some(x=>x[1]==k))?2:fits(G,k)?2:1);if(G.ht&&G.plan>=0&&(!l&&np<PS||l&&l<4)&&fits(G,k)&&!l)add({k,t:'p'},4)}
  const N=3+(G.ch=='critic'?1:0)+(G.re.includes('poster')?1:0),r=ev.slice(0,N);while(r.length<N&&o.length){const c=o.splice(Math.floor(rnd(o.length)),1)[0];if(!r.some(x=>x.k==c.k)){const l=c.t=='w'?(G.w[c.k]?.l||0):(G.pa[c.k]||0);if(rnd()<.09+.03*(G.pa.ticket||0)&&l+2<=(c.t=='w'?5:4))r.push({...c,r:1});else r.push(c)}}
  if(!r.length)r.push({t:'h'});return r}
 function take(G,c){const n=c.r?2:1;if(c.t=='h'){G.hc=(G.hc||0)+1;if(G.ch=='mal')G.um=100;else heal(G,30)}
  if(c.t=='w'){const w=G.w[c.k];w?w.l=Math.min(5,w.l+n):G.w[c.k]={l:n,c:0}}
  if(c.t=='f'){const f=FU[c.f];G.w[c.k].fu=c.f;G.w[c.k].c=0;delete G.w[f[2]];G.ban.push(f[2])}
+ if(c.t=='g'){for(const q of GF[c.f].slice(0,2)){const k=FU[q][0];delete G.w[k];if(!G.ban.includes(k))G.ban.push(k)}if(!G.w.cat)G.cats=[];G.w[c.k]={l:5,c:.2,h:0,gf:c.f}}
  if(c.t=='e'){G.w[c.k].e=c.v;G.w[c.k].c=0}
  if(c.t=='p'){const l=G.pa[c.k]||0,q=Math.min(4,l+n);G.pa[c.k]=q;if(c.k=='badge'){G.p.m+=20*(q-l);G.p.hp+=20*(q-l)}}
  G.pend--;G.p.inv=Math.max(G.p.inv,.8)}
@@ -256,5 +286,5 @@ function bot(G,skill=1){const p=G.p;let x=0,y=0,th=0;const see=skill?120:55;
  let g=null,m=1e9;for(const q of [...G.gm,...G.it]){const d=(q.x-p.x)**2+(q.y-p.y)**2;if(d<m){m=d;g=q}}
  if(g&&th<.75){const d=Math.sqrt(m)||1;x+=(g.x-p.x)/d*.45;y+=(g.y-p.y)/d*.45}
  const L=Math.hypot(x,y);return L<.15?[0,0]:[x/L,y/L]}
-function botPick(G,c){const n=sets(G),need=k=>Object.keys(G.w).some(q=>!G.w[q].e&&Object.values(W[q].e).some(x=>x[1]==k)),s=q=>(q.t=='f'?12:q.t=='e'?9+(FU.some(f=>f[0]==q.k&&f[1]==q.v&&G.w[f[2]]||f[2]==q.k&&f[3]==q.v&&G.w[f[0]])?2:0):q.t=='w'?(G.w[q.k]?5+G.w[q.k].l*.3:3.2+n[W[q.k].g]*.25):q.t=='p'?(G.pa[q.k]?2.4:need(q.k)?4.3:1.2)+n[P[q.k].g]*.2:0)+(q.r?1:0)+rnd(.6);return c.map(q=>[s(q),q]).sort((a,b)=>b[0]-a[0])[0][1]}
+function botPick(G,c){const n=sets(G),need=k=>Object.keys(G.w).some(q=>!G.w[q].e&&Object.values(W[q].e).some(x=>x[1]==k)),s=q=>(q.t=='g'?20:q.t=='f'?12:q.t=='e'?9+(FU.some(f=>f[0]==q.k&&f[1]==q.v&&G.w[f[2]]||f[2]==q.k&&f[3]==q.v&&G.w[f[0]])?2:0):q.t=='w'?(G.w[q.k]?5+G.w[q.k].l*.3:3.2+n[W[q.k].g]*.25):q.t=='p'?(G.pa[q.k]?2.4:need(q.k)?4.3:1.2)+n[P[q.k].g]*.2:0)+(q.r?1:0)+rnd(.6);return c.map(q=>[s(q),q]).sort((a,b)=>b[0]-a[0])[0][1]}
 if(typeof module!='undefined')module.exports={takeSig,altar,newGame,practice,step,deal,take,bot,botPick,sets,dealRel,takeRel,dealCur,takeCur,ult,gold,rollItem,power,scrap,upCost,CRAFT,gearSum,mainVal,afVal};

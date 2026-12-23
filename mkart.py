@@ -45,6 +45,8 @@ from legends import LEG
 N.update({'l_'+k:v for k,v in LEG.items()})
 from fusions import FUS
 N.update({'fu%d'%i:v for i,v in enumerate(FUS)})
+from grands import GRS,HEART
+N.update({'gf%d'%i:v for i,v in enumerate(GRS)});N['heart']=HEART
 N.update({'h_mal':'k.....kk|nk..kkrr|knkkrrRr|.knkrrrr|..krFFkr|..krkkrr|..krrrrr|..krkwkw|kk.kkrrr|kRkkrRRR|kRRkrRff|kRkrkRfF|k.krkkRf|.krrk.kM|.kwk.kMM|...kkMMM|...krrkk|...kwkk.',
 'ham':'.kkkkkkk|kIIiiiii|kIiiiwwi|kIiiiiii|kIIIIIII|.kkkkkku|......ku|......kU|......ku|......kU|......ku|.....kkk',
 'chak':'...kkkk|.kkiiww|.kiwiii|kiwikkk|kiiik..|kwik...|kiik...|kIiik..|kIIikkk|.kIIiii|.kkIIII|...kkkk',
@@ -62,7 +64,7 @@ N.update({'h_mal':'k.....kk|nk..kkrr|knkkrrRr|.knkrrrr|..krFFkr|..krkkrr|..krrrr
 'hell':'k....kkk|nk..krrr|knkkrrff|.knrrffF|..krffFF|..krfFFw|..krfFFw|...krfFF|...kkrff|.....krr|......kk',
 'altar':'n.........|kn......kk|.knk...krr|..knkkkrfF|...kkMkrfF|...kMMMkrf|...kMmMMkk|..kMMMMMMM|..kMmMrMMM|..kMMMMrMr|..kMMmMMrM|..kMMMMMMM|.kMMMMMMMM|.kMmMMMmMM|kkkkkkkkkk'})
 N['h_sorc']='|'.join(q.rjust(8,'.') for q in N['h_sorc'].split('|'))
-FULL=['cat','kat','crow','disc','zap','shoe','energy','boot','tree','bones']+FULL2+['l_plenty','gust','twis','razr','wing']+['fu%d'%i for i in range(len(FUS))]
+FULL=['cat','kat','crow','disc','zap','shoe','energy','boot','tree','bones']+FULL2+['l_plenty','gust','twis','razr','wing']+['fu%d'%i for i in range(len(FUS))]+['gf%d'%i for i in range(7)]+['heart']
 for k,v in N.items():
     w={len(q) for q in v.split('|')}
     if len(w)>1: print('uneven',k,sorted(w))
@@ -80,7 +82,7 @@ const LOOK=[{sla:['brute'],ufo:['skull'],clown:['bloat']},
  {zom:['demon'],bat:['bat',{v:'#c4302a'}],gho:['gho',{w:'#ffb066',c:'#ff6a2a'}],slime:['slime',{g:'#ff7a2a',G:'#a8321a'}],mini:['slime',{g:'#ff7a2a',G:'#a8321a'}],wolf:['wolf',{M:'#7a1f18',m:'#ff8a3c'}],sla:['brute',{g:'#c9402e',G:'#7d1f1a',u:'#3a2626',U:'#241616'}],ufo:['skull',{n:'#ffcf9a'}],clown:['bloat',{g:'#d0582e',G:'#7d2a1a'}],witch:['witch',{v:'#8e1430',g:'#d98a5a',G:'#a35a35'}],cult:['cult',{R:'#5c3577'}]}];
 const SKN=LOOK.map((o,p)=>{const m={};for(const k in o){m[k]=k+'_'+p;make(m[k],...o[k])}return m});
 const skin=(p,k)=>SKN[p][k]||k;
-const IC={};for(const k of [...Object.keys(W),...Object.keys(P),...Object.keys(SLOTS)])IC[k]=SP[k=='ufo'?'saucer':k].toDataURL();for(const k in LG)IC['l_'+k]=SP['l_'+k].toDataURL();IC.hell=SP.hell.toDataURL();FU.forEach((f,i)=>IC['fu'+i]=SP['fu'+i].toDataURL());
+const IC={};for(const k of [...Object.keys(W),...Object.keys(P),...Object.keys(SLOTS)])IC[k]=SP[k=='ufo'?'saucer':k].toDataURL();for(const k in LG)IC['l_'+k]=SP['l_'+k].toDataURL();IC.hell=SP.hell.toDataURL();FU.forEach((f,i)=>IC['fu'+i]=SP['fu'+i].toDataURL());GF.forEach((f,i)=>IC['gf'+i]=SP['gf'+i].toDataURL());IC.heart=SP.heart.toDataURL();
 // The picture of a piece of gear: legendaries have their own
 const itk=it=>it.lg?'l_'+it.lg:it.s;
 const RI={mega:'energy',lens:'skull',twin:'film',nine:'bulb',skate:'boot',ice:'icex',vac:'mag',boom:'reel',queen:'gho',poster:'saucer',wild:'zap',slow:'rew',big:'butter',gold:'ticket'};
