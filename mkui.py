@@ -113,6 +113,8 @@ r("x.globalAlpha=.22;ball(q.x,q.y,q.r,BAD)","x.globalAlpha=.13;ball(q.x,q.y,q.r,
 r("for(const f of G.fx)if(f.k=='n'&&(f.cr||busy<.45)){","let ns=G.fx.filter(f=>f.k=='n');if(busy>.3)ns=ns.sort((a,b)=>b.v-a.v).slice(0,7);for(const f of ns){")
 r("spr(i.it.s,i.x","spr(itk(i.it),i.x")
 
+# fused weapons show their own picture in the row of things you own
+r('<img src="${IC[k]}" alt="${wname(k,G.w[k])}">','<img src="${IC[G.w[k].fu!=null?"fu"+G.w[k].fu:k]}" alt="${wname(k,G.w[k])}">')
 # ---- test mode keeps its own save
 r("let x=c.getContext('2d'),busy=0","let real=null,x=c.getContext('2d'),busy=0")
 r("function save(){M.rev++;put(SAV,M);push()}","function save(){M.rev++;if(real){put('gravetide-test',M);return}put(SAV,M);push()}")
