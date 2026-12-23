@@ -1,0 +1,9 @@
+// Every legendary, weapon twist, set and fusion runs for a while; prints damage against the same run without it.
+const L=require('./logic.js');const go=(gear,w,ch='clerk',n=3)=>{let s=0;for(let r=0;r<n;r++){const G=L.newGame(900,650,ch,{},0,gear);if(w)G.w=JSON.parse(JSON.stringify(w));G.t=290;G.bi=1;G.ci=3;for(let i=0;i<70*30&&!G.over;i++){G.p.hp=Math.max(G.p.hp,G.p.m*(ch=='low'?.3:.45));const q=Math.floor(i/90)%2;L.step(G,1/30,q?Math.cos(i/40):0,q?Math.sin(i/40):0);G.pend=G.rel=G.sig=G.offer=0;G.ev.length=0;JSON.stringify(G.w)}s+=Object.values(G.dm).reduce((a,b)=>a+b,0);if(!isFinite(s))throw Error('NaN')}return s/n};
+const it=(o)=>({s:'ring',r:0,l:0,a:[],...o}),five={disc:{l:5,c:0},zap:{l:5,c:0}},b0=go([it({})],five),x=[];
+for(const k in LG)x.push(k+' '+(go([it({lg:k})],k=='pair'?null:five)/b0).toFixed(2));console.log('legendary',x.join(', '));
+const y=[];for(const k in TW){const w={[k]:{l:5,c:0}};y.push(k+' '+(go([it({tw:k})],w)/go([it({})],w)).toFixed(2))}console.log('twists',y.join(', '));
+const z=[];FU.forEach(([a,v,b,u,n],i)=>{const one=go([it({})],{[a]:{l:5,c:0,e:v},[b]:{l:5,c:0,e:u}});z.push(n+' '+(go([it({})],{[a]:{l:5,c:0,e:v,fu:i}})/one).toFixed(2))});console.log('fusion vs both apart',z.join(', '));
+ST.forEach((s,i)=>go([it({st:i}),it({st:i}),it({st:i})],five,'clerk',1));
+const qq=[];for(const k of ['bolt','fball','wall','meteor','orb','nova','spear','disc','zap','crow','pop','fire','cat','kat','beam'])qq.push(k+' '+[null,'a','b'].map(e=>Math.round(go([it({})],{[k]:{l:5,c:0,...(e?{e}:{})}},'clerk',2)/1000)).join('/'));console.log('damage lv5/a/b in thousands:',qq.join(', '));
+const lt=[0,0,0,0,0];for(let i=0;i<4000;i++){const q=L.rollItem(i%12,1);lt[q.r]++;if(!q.n||q.n.includes('undefined')||!isFinite(L.power(q)))throw Error(JSON.stringify(q))}console.log('rolls',lt.join(' '),JSON.stringify(L.rollItem(3,1,4)));

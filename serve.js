@@ -1,0 +1,1 @@
+const h=require('http'),fs=require('fs');h.createServer((q,r)=>{const p=q.url.slice(1),f=['data.js','logic.js','draw.js','art.js'].includes(p)?p:'index.html';r.setHeader('content-type',f.endsWith('js')?'text/javascript':'text/html; charset=utf-8');r.setHeader('cache-control','no-store');r.end(fs.readFileSync(__dirname+'/'+f))}).listen(8773,'127.0.0.1');
