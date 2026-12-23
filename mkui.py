@@ -115,6 +115,8 @@ r("spr(i.it.s,i.x","spr(itk(i.it),i.x")
 
 # fused weapons show their own picture in the row of things you own
 r('<img src="${IC[k]}" alt="${wname(k,G.w[k])}">','<img src="${IC[G.w[k].fu!=null?"fu"+G.w[k].fu:k]}" alt="${wname(k,G.w[k])}">')
+r("runs:0,best:null})","runs:0,best:null,st:{},ac:{},hw:{}})")
+r("over=(h,wide)=>{","over=(h,wide)=>{$('ach').hidden=true;")
 # ---- test mode keeps its own save
 r("let x=c.getContext('2d'),busy=0","let real=null,x=c.getContext('2d'),busy=0")
 r("function save(){M.rev++;put(SAV,M);push()}","function save(){M.rev++;if(real){put('gravetide-test',M);return}put(SAV,M);push()}")
@@ -157,6 +159,8 @@ q('#a3182f','#7d1626'); q('#0a2a2f','#241a1d'); q('#051518','#0c0809'); q('#0618
 q('</style>','''#ult{font-size:19px}#top>div{text-shadow:0 2px 0 #140d10,0 0 6px #140d10}#own .fu{font-size:14px;line-height:1.4;background:#94681c}#orb{position:absolute;left:14px;bottom:20px;width:92px;height:92px;border-radius:50%;border:4px solid #6b5a3a;background:#1c0d0f;overflow:hidden;display:grid;place-items:center;font-size:30px}#orb i{position:absolute;inset:auto 0 0;background:#b3202c}#orb span{position:relative;text-shadow:0 2px 0 #000}#ult{border-color:#6b5a3a}
 @media(max-width:620px){.cards button>*{grid-column:2}.cards button>img{grid-column:1;grid-row:1/span 6}#orb,#ult{width:78px;height:78px}#bb{bottom:112px}}
 .unk{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-content:center;background:#140e10;border:2px dashed #7a401c;padding:14px;text-align:left}.unk img{grid-row:1/span 2;width:48px;image-rendering:pixelated;filter:brightness(0) drop-shadow(0 0 5px #e2521c)}.unk b{font:400 30px/1 'Jersey 10',monospace;color:#ff9f5a}
+.acs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px 22px}.ac img{filter:grayscale(1) brightness(.55)}.ac.on img{filter:drop-shadow(0 0 5px #e8b84a)}.ac.on b{color:#e8b84a}.ac em{font-style:normal;font-weight:700;color:#7be892}.ac small{color:#c9bda6}.bar{height:7px;background:#140e10;margin:6px 0 3px}.bar i{display:block;height:100%;background:#e8b84a}.acn{background:#2c1d1d;border:2px solid #e8b84a;padding:10px 14px}
+#ach{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);display:grid;grid-template-columns:44px auto;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);background:#140e10ee;border:2px solid #e8b84a;padding:9px 16px 9px 11px;pointer-events:none;z-index:3}#ach[hidden]{display:none}#ach img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}#ach div{display:grid}#ach b{font:400 27px/1 'Jersey 10',monospace;color:#e8b84a}#ach small{color:#c9bda6}#ach span{font-size:14px}
 .sp.fit{background:#2a1212;color:#e8b84a}
 .doll{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%}.doll button{background:#1c1315;color:var(--ink);border:2px solid var(--q,#4a3a34);padding:8px 4px;display:grid;justify-items:center;gap:3px;font-size:20px;line-height:1}.doll button[aria-pressed=true]{background:#3d2a24;outline:3px solid var(--y)}.doll img{width:38px;height:38px;object-fit:contain;image-rendering:pixelated}.doll small{font:700 13px/1.2 Figtree,sans-serif;color:#d7c7a8}
 .gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;width:100%;text-align:left}.it{background:#140e10;border:2px solid var(--q);padding:14px;display:grid;gap:5px;align-content:start;font-size:15px}.it b{font:400 27px/1 "Jersey 10",monospace;color:var(--q)}.it .m{color:#fff6e4;font-weight:700}.it .pw{color:var(--q);font-weight:700}.it .s{color:#c9bda6;font-size:14px}.it .row{justify-content:flex-start;margin-top:6px}.it button{font-size:21px;min-height:44px;padding:5px 12px}.it .head{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center}.it .head img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}.it .lg{grid-template-columns:64px minmax(0,1fr)}.it .lg img{width:64px;height:64px}.lp{background:radial-gradient(closest-side,#b5682e,#7a401c 55%,#7a401c00)}.tree .lp{width:52px;height:52px;object-fit:contain}
@@ -167,4 +171,5 @@ q('</style>','''#ult{font-size:19px}#top>div{text-shadow:0 2px 0 #140d10,0 0 6px
 </style>''')
 q('<div id="cur" hidden>','<div id="orb" aria-label="Health"><i></i><span></span></div><div id="cur" hidden>'); q('<script src="logic.js">','<script src="data.js"></script><script src="logic.js">')
 q('grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:var(--pan)','grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--pan)')
+q('<div id="hud"','<div id="ach" class="px" role="status" hidden></div><div id="hud"')
 open('index.html','w').write(H)
